@@ -1,0 +1,47 @@
+name: WLED ClockMod ESP8266 Build
+
+on:
+  push:
+    branches:
+      - clockmod
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Compile WLED
+        run: pio run -e nodemcuv2
+
+      - name: Rename firmware
+        run: |
+          cp .pio/build/nodemcuv2/firmware.bin WLED_16.0.1_ESP8266_ClockMod.bin
+
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: WLED-ClockMod-ESP8266
+          path: WLED_16.0.1_ESP8266_ClockMod.bin
