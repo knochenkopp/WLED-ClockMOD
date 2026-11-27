@@ -44,9 +44,23 @@ static void _overlayAnalogClock()
       strip.setPixelColor(pix, color_fade(0x00FFAA, bri));
     }
   }
-  if (!analogClockSecondsTrail) strip.setPixelColor(secondPixel, color_fade(0xFF0000, bri));
-  strip.setPixelColor(minutePixel, color_fade(0x00FF00, bri));
-  strip.setPixelColor(hourPixel, color_fade(0x0000FF, bri));
+    if (!analogClockSecondsTrail)
+    strip.setPixelColor(secondPixel, color_fade(0xFF0000, bri));
+
+  uint32_t minuteColor = 0x00FF00;
+  uint32_t hourColor = 0x0000FF;
+
+  if (secondPixel == minutePixel)
+    minuteColor |= 0xFF0000;
+
+  if (secondPixel == hourPixel)
+    hourColor |= 0xFF0000;
+
+  if (minutePixel == hourPixel)
+    hourColor |= 0x00FF00;
+
+  strip.setPixelColor(minutePixel, color_fade(minuteColor, bri));
+  strip.setPixelColor(hourPixel, color_fade(hourColor, bri));
 }
 
 
